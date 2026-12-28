@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Examen Árbitro HeroClix · Niveles 1, 2 y 3</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --bg-grad: radial-gradient(circle at 50% 0%, #15284c 0%, #070d1a 60%);
+      --surface: #0e182e;
+      --surface-2: #14223f;
+      --surface-3: #1b2d52;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-gold: rgba(234, 179, 8, 0.48);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --crimson: #dc2626;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --err: #ef4444;
+      --err-soft: rgba(239, 68, 68, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    header.app-header {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(20, 34, 63, 0.96), rgba(11, 20, 38, 0.98));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-slot {
+      width: 118px;
+      height: 58px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-gold);
+      background: rgba(7, 13, 26, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 4px;
+      position: relative;
+    }
+
+    .logo-slot img { max-width: 100%; max-height: 100%; object-fit: contain; display: none; border-radius: 6px; }
+    .logo-slot.has-img img { display: block; }
+    .logo-slot.has-img { border-style: solid; background: #ffffff; }
+    .logo-slot.has-img .logo-label { display: none; }
+
+    .logo-label {
+      font-size: 10px;
+      line-height: 1.25;
+      color: var(--muted);
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      letter-spacing: 0.015em;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:hover { border-color: var(--gold); }
+    button.primary {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #070d1a;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.28);
+    }
+    button.danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    button.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    .panel {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(14, 24, 46, 0.95);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .level-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sky), var(--gold));
+    }
+
+    .level-card.lvl-3::before {
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--sky-soft);
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    .level-card.lvl-3 .level-badge {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+    }
+
+    .level-card h3 { margin: 0; font-size: 1.12rem; color: var(--text); }
+    .level-card p { margin: 6px 0 0; font-size: 0.87rem; color: var(--muted); }
+    .level-status { font-size: 0.8rem; color: var(--gold); margin-top: 8px; font-weight: 600; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--gold));
+      transition: width 0.2s ease;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .question {
+      padding: 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .question.correct { border-color: var(--ok); background: linear-gradient(180deg, var(--ok-soft), var(--surface-2)); }
+    .question.wrong { border-color: var(--err); background: linear-gradient(180deg, var(--err-soft), var(--surface-2)); }
+    .question.blank { border-color: var(--gold); }
+
+    .q-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+    .options { display: grid; gap: 8px; }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(7, 13, 26, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+      font-size: 0.93rem;
+      touch-action: manipulation;
+    }
+
+    .option input { margin-top: 3px; accent-color: var(--gold); transform: scale(1.15); }
+
+    .review-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .summary-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-3);
+      border: 1px solid var(--gold);
+    }
+
+    .badge-pass { color: var(--ok); font-weight: 800; }
+    .badge-fail { color: var(--err); font-weight: 800; }
+
+    #diploma {
+      display: none;
+      margin-top: 18px;
+      padding: 28px 20px;
+      border-radius: 16px;
+      background: #fffdf7;
+      color: #0f172a;
+      border: 5px double #b45309;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    #diploma.visible { display: block; }
+    .diploma-logos { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .diploma-logos img { max-height: 58px; max-width: 110px; object-fit: contain; }
+    .diploma-kicker { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #92400e; font-weight: 800; }
+    .diploma-name { font-size: 1.7rem; font-weight: 800; color: #0f172a; margin: 10px 0; border-bottom: 2px solid #eab308; display: inline-block; padding: 0 16px 4px; }
+
+    @media (max-width: 600px) {
+      .header-top { flex-direction: column; align-items: flex-start; }
+      .logo-slot { width: 108px; height: 52px; }
+      .title-block h1 { font-size: 1.25rem; }
+      .panel { padding: 14px; }
+      .diploma-logos { flex-direction: column; }
+      .diploma-name { font-size: 1.35rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .container > :not(#diploma) { display: none !important; }
+      #diploma { display: block !important; border-width: 4px; margin: 0; box-shadow: none; }
+      #diploma .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-logos">
+          <div class="logo-slot" id="slot-gijon" onclick="document.getElementById('file-gijon').click()">
+            <span class="logo-label">Logo Gijón Team<br>(toca para subir)</span>
+            <img id="img-gijon" alt="Logo HeroClix Gijón Team" />
+          </div>
+          <div class="logo-slot" id="slot-wizkids" onclick="document.getElementById('file-wizkids').click()">
+            <span class="logo-label">Logo WizKids<br>(toca para subir)</span>
+            <img id="img-wizkids" alt="Logo WizKids HeroClix" />
+          </div>
+          <div class="title-block">
+            <h1>Examen Árbitro HeroClix</h1>
+            <p class="subtitle">Simulacro no oficial · Normativa julio 2026 · 115 preguntas · Corte 70%</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" onclick="restoreLogos()">Restaurar logos</button>
+          <button type="button" onclick="showHome()">Inicio</button>
+        </div>
+      </div>
+      <input type="file" id="file-gijon" accept="image/*" style="display:none" onchange="handleLogoFile('gijon', this)" />
+      <input type="file" id="file-wizkids" accept="image/*" style="display:none" onchange="handleLogoFile('wizkids', this)" />
+    </header>
+
+    <section class="panel" id="view-home">
+      <div class="meta-grid">
+        <label class="field">
+          Nombre del aspirante
+          <input type="text" id="candidate-name" placeholder="Escribe tu nombre y apellidos" oninput="syncMeta()" />
+        </label>
+        <label class="field">
+          Fecha del examen
+          <input type="date" id="exam-date" onchange="syncMeta()" />
+        </label>
+      </div>
+
+      <div class="level-cards">
+        <article class="level-card">
+          <div>
+            <span class="level-badge">Nivel 1</span>
+            <h3>Fundamentos del juego</h3>
+            <p>25 preguntas · Acciones, fases, movimiento, ataques básicos y poderes esenciales.</p>
+            <div class="level-status" id="status-1">Sin empezar</div>
+          </div>
+          <button type="button" class="primary" onclick="startLevel(1)">Iniciar / Continuar</button>
+        </article>
+
+        <article class="level-card">
+          <div>
+            <span class="level-badge">Nivel 2</span>
+            <h3>Aplicación e interacciones</h3>
+            <p>40 preguntas · Modificadores, líneas de fuego, colocación, Prime, Unique y Legacy.</p>
+            <div class="level-status" id="status-2">Sin empezar</div>
+          </div>
+          <button type="button" class="primary" onclick="startLevel(2)">Iniciar / Continuar</button>
+        </article>
+
+        <article class="level-card lvl-3">
+          <div>
+            <span class="level-badge">Nivel 3</span>
+            <h3>Arbitraje avanzado y competición</h3>
+            <p>50 preguntas · Prioridad simultánea, desempates T26, puntuación, KO y torneos.</p>
+            <div class="level-status" id="status-3">Sin empezar</div>
+          </div>
+          <button type="button" class="primary" onclick="startLevel(3)">Iniciar / Continuar</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="view-exam" style="display:none;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 id="exam-heading" style="margin:0;color:var(--gold);font-size:1.2rem;"></h2>
+        <div class="toolbar">
+          <button type="button" class="primary" onclick="gradeExam()">Corregir (70%)</button>
+          <button type="button" class="danger" onclick="clearLevel()">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">0 / 0</div>
+      </div>
+
+      <div id="results-banner" style="display:none;margin-bottom:14px;"></div>
+
+      <div id="filter-bar" class="toolbar" style="display:none;margin-bottom:14px;">
+        <button type="button" class="active" data-filter="all" onclick="setFilter('all', this)">Todas</button>
+        <button type="button" data-filter="wrong" onclick="setFilter('wrong', this)">Errores</button>
+        <button type="button" data-filter="blank" onclick="setFilter('blank', this)">En blanco</button>
+        <button type="button" data-filter="correct" onclick="setFilter('correct', this)">Aciertos</button>
+      </div>
+
+      <div id="questions-list"></div>
+    </section>
+
+    <section id="diploma">
+      <div class="diploma-logos">
+        <img id="dip-gijon" alt="Logo HeroClix Gijón Team" />
+        <div>
+          <div class="diploma-kicker">Certificado de Práctica Arbitral</div>
+          <div style="font-size:1.2rem;font-weight:800;">HeroClix · Árbitro</div>
+        </div>
+        <img id="dip-wizkids" alt="Logo WizKids HeroClix" />
+      </div>
+      <p style="margin:10px 0 0;color:#475569;">Se certifica que</p>
+      <div class="diploma-name" id="dip-name">—</div>
+      <p id="dip-summary" style="margin:12px 0 18px;font-size:1.02rem;color:#1e293b;"></p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:0.88rem;color:#334155;">
+        <span>Fecha: <strong id="dip-date">—</strong></span>
+        <span>Referencia: CR 07/2026 · Corte 70%</span>
+      </div>
+      <div class="toolbar" style="justify-content:center;margin-top:22px;">
+        <button type="button" class="primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    var STORAGE_KEYS = {
+      meta: "hc_arb_meta_v3",
+      answers: "hc_arb_answers_v3",
+      logos: "hc_arb_logos_v3"
+    };
+
+    var DEFAULT_LOGOS = {
+      gijon: "./logo_heroclix_gijon_team_2.jpg",
+      wizkids: "./logo_wizkids_heroclix_2.jpg"
+    };
+
+    var BANK = {
+      1: [
+        ["Un personaje tiene dos fichas de acción. ¿Puede recibir una acción de coste (COSTED) ordinaria?", ["Sí, pero recibe un daño.", "Sí, si supera una tirada de dado.", "No puede recibirla.", "Sí, aunque queda incapacitado."], "C", "No puede recibirla.", "CR 7.4, 13.3"],
+        ["Un personaje tiene ataque 11 y saca 3 y 4 en los dados contra una defensa de 18. Sin otros efectos, ¿qué sucede?", ["Falla.", "Impacta.", "Es un impacto crítico.", "Debe repetir la tirada."], "B", "Impacta.", "CR 12.2-12.3"],
+        ["Un personaje con Invulnerability recibe 3 daños penetrantes. ¿Cuánto daño sufre?", ["1.", "2.", "0.", "3."], "D", "3.", "CR 12.4d; PAC: Invulnerability"],
+        ["¿Cuántas acciones de coste tiene normalmente un equipo de 300 puntos por turno?", ["4.", "2.", "3.", "Una por personaje."], "C", "3.", "CR 7.9"],
+        ["Un personaje tiene una ficha de acción y recibe una acción MOVE legal. Al resolverla, ¿qué ocurre con sus fichas?", ["No cambia su número.", "Se eliminan ambas.", "Pierde una.", "Pasa a tener dos."], "D", "Pasa a tener dos.", "CR 7.4"],
+        ["¿Qué acción no consume por defecto una ficha de acción?", ["FREE.", "POWER.", "MOVE.", "RANGE."], "A", "FREE.", "CR 7.4-7.5"],
+        ["¿Cuál es el orden de las fases de un turno?", ["Inicio, limpieza, acción, final.", "Inicio, acción, final, limpieza.", "Acción, inicio, limpieza, final.", "Inicio, acción, limpieza, final."], "B", "Inicio, acción, final, limpieza.", "CR 9"],
+        ["Un personaje sin efectos especiales se desplaza a una casilla diagonal contigua de terreno despejado. ¿Cuántas casillas ha movido?", ["Tres.", "Una.", "Dos.", "No se permiten diagonales."], "B", "Una.", "CR 10.2"],
+        ["¿Cómo se comprueba normalmente el éxito de un ataque?", ["Se compara solo el valor de ataque con la defensa.", "Se multiplica ataque por daño.", "Se suma el valor de ataque a 2d6 y se compara con la defensa.", "Se suma el daño a 1d6 y se compara con el ataque."], "C", "Se suma el valor de ataque a 2d6 y se compara con la defensa.", "CR 12.2-12.3"],
+        ["¿Qué resultados naturales de los dos dados provocan un impacto crítico?", ["Dos seises.", "Una suma de siete.", "Cualquier doble.", "Dos unos."], "A", "Dos seises.", "CR 12.3b"],
+        ["¿Qué resultados naturales provocan un fallo crítico?", ["Dos unos.", "Dos treses.", "Dos seises.", "Una suma de cinco."], "A", "Dos unos.", "CR 12.3c"],
+        ["Dos personajes están en casillas diagonales contiguas de terreno despejado y a la misma altura. ¿Son adyacentes?", ["No.", "Sí.", "Solo si ambos vuelan.", "Solo si tienen el mismo alcance."], "B", "Sí.", "CR 6.3"],
+        ["¿Puede un personaje sin habilidad especial realizar un ataque a distancia mientras es adyacente a un enemigo?", ["Sí, si su alcance es de 4 o más.", "No.", "Sí, si el enemigo ya tiene dos fichas.", "Sí, sin restricciones."], "B", "No.", "CR 11.2a"],
+        ["¿Qué efecto tiene una línea de fuego obstaculizada por terreno hindering en un ataque a distancia ordinario?", ["El ataque del atacante aumenta en 1.", "Se cancela siempre el ataque.", "El daño se reduce obligatoriamente en 2.", "La defensa del objetivo aumenta en 1."], "D", "La defensa del objetivo aumenta en 1.", "CR 16.2b"],
+        ["¿Puede un personaje normal atravesar terreno bloqueado intacto?", ["No.", "Sí, si tiene dos fichas.", "Sí, pero no puede terminar allí.", "Sí, gastando dos puntos de movimiento."], "A", "No.", "CR 16.3a"],
+        ["¿Qué hace Toughness ante 3 daños normales, sin otros efectos?", ["Reduce el daño sufrido a 2.", "Reduce a 1.", "Lo deja en 3.", "Lo reduce a 0."], "A", "Reduce el daño sufrido a 2.", "PAC: Toughness"],
+        ["¿Qué poder permite reducir habitualmente en 2 el daño penetrante?", ["Combat Reflexes.", "Toughness.", "Invincible.", "Invulnerability."], "C", "Invincible.", "PAC: Invincible"],
+        ["¿Qué poder modifica la defensa en +2 contra ataques cuerpo a cuerpo?", ["Energy Shield/Deflection.", "Combat Reflexes.", "Stealth.", "Super Senses."], "B", "Combat Reflexes.", "PAC: Combat Reflexes"],
+        ["Un personaje con Super Senses obtiene un 6 natural en su tirada, sin modificadores ni efectos que lo impidan. ¿Qué ocurre?", ["Evita el impacto.", "Reduce el daño a 1.", "Recibe 1 daño inevitable.", "Gana una acción adicional."], "A", "Evita el impacto.", "PAC: Super Senses"],
+        ["¿Qué poder permite intentar curarse mediante una acción POWER y una tirada de dado?", ["Perplex.", "Charge.", "Regeneration.", "Outwit."], "C", "Regeneration.", "PAC: Regeneration"],
+        ["¿Qué poder permite a un personaje elegir un poder del adversario para impedir que lo use, si se cumplen las condiciones?", ["Support.", "Leadership.", "Barrier.", "Outwit."], "D", "Outwit.", "PAC: Outwit"],
+        ["¿Cuál es la función básica de Probability Control durante un ataque?", ["Anular todo daño penetrante.", "Elegir el resultado de un dado.", "Añadir automáticamente +2 a la tirada.", "Permitir repetir una tirada de ataque válida para el efecto."], "D", "Permitir repetir una tirada de ataque válida para el efecto.", "PAC: Probability Control"],
+        ["Un personaje tiene una ficha de acción al comenzar su turno y no recibe ninguna durante ese turno. ¿Qué ocurre en la fase de limpieza?", ["Recibe otra ficha.", "Conserva la ficha.", "Se elimina su ficha.", "Sufre 1 daño."], "C", "Se elimina su ficha.", "CR 9.4"],
+        ["¿Qué significa que se revele un clic de KO en el dial de un personaje, sin efectos que lo eviten?", ["El personaje queda eliminado.", "Vuelve al clic inicial.", "Se convierte en un objeto.", "Debe tirar un dado para seguir jugando."], "A", "El personaje queda eliminado.", "CR 1.8, 12.5d"],
+        ["¿Cuántos elementos admite normalmente la Sideline inicial de una partida de 300 puntos?", ["10.", "8.", "3.", "6."], "D", "6.", "CR 2.6a"]
+      ],
+      2: [
+        ["Un personaje ya ha recibido una acción de coste este turno y tiene una ficha. ¿Puede realizar otra acción de coste ordinaria?", ["Sí, si la segunda acción es MOVE.", "No, aunque todavía tenga menos de dos fichas.", "Sí, si quedan acciones de equipo.", "Sí, pagando un clic de daño."], "B", "No, aunque todavía tenga menos de dos fichas.", "CR 7.4"],
+        ["Un personaje cuenta con dos fichas y dispone de un efecto FREE legal, todavía no usado en el turno. ¿Puede activarlo?", ["Solo si le quitan ambas fichas.", "Sí.", "No, las dos fichas impiden toda acción.", "Solo si primero supera una tirada de Willpower."], "B", "Sí.", "CR 7.5"],
+        ["Un personaje tiene velocidad impresa 9, la divide entre dos y recibe un modificador -1. ¿Cuál es su velocidad final?", ["4.", "8.", "3.", "5."], "A", "4.", "CR 6.11, 13.1"],
+        ["Un personaje tiene ataque impreso 10, un reemplazo a 12 y modificadores +2, +2 y -1. ¿Cuál es el ataque resultante?", ["14.", "13.", "16.", "15."], "D", "15.", "CR 13.1, 14.2"],
+        ["Un personaje con Autonomous y sin fichas quiere realizar una acción de coste cuando ya se han consumido las acciones del equipo. No actuó antes. ¿Puede?", ["Solo puede hacer FREE.", "No, necesita una acción disponible del equipo.", "Sí, sus acciones de coste no cuentan para ese límite.", "Sí, pero consume dos acciones del turno siguiente."], "C", "Sí, sus acciones de coste no cuentan para ese límite.", "CR 7.9; PAC: Autonomous"],
+        ["Durante Charge un personaje falla su tirada de Break Away. ¿Puede ejecutar el ataque que le concedía Charge?", ["Solo si el daño es penetrante.", "Sí, pero con ataque -2.", "No.", "Sí, si sigue junto al enemigo."], "C", "No.", "CR 10.8a"],
+        ["Un personaje con alcance 6 quiere atacar a un enemigo situado a cuatro casillas, pero otro personaje ocupa una casilla intermedia en la línea de fuego. No hay habilidades especiales. ¿Es legal?", ["Sí, aunque con defensa +1.", "Sí, si el personaje intermedio es aliado.", "No, la línea está bloqueada.", "Sí, porque el alcance es suficiente."], "C", "No, la línea está bloqueada.", "CR 11.4c"],
+        ["Un personaje tiene dos rayos de objetivo. En un ataque normal a distancia alcanza a dos enemigos y tiene daño 4. ¿Puede asignar 3 a uno y 1 al otro?", ["No, debe dividir siempre por igual.", "Sí.", "No, cada uno recibe 4.", "No, solo puede asignar daño a uno."], "B", "Sí.", "CR 12.4"],
+        ["Un personaje puede usar Toughness e Invulnerability. Sufre 4 daños normales. Si elige Invulnerability, ¿cuántos daños recibe?", ["1.", "0.", "3.", "2."], "D", "2.", "CR 12.5b; PAC"],
+        ["Un atacante con Precision Strike impacta contra un enemigo con Toughness y le asigna 1 daño normal. ¿Cuánto daño sufre el objetivo, sin otros efectos?", ["0.", "2.", "1.", "3."], "C", "1.", "PAC: Precision Strike"],
+        ["Un personaje con Combat Reflexes y Energy Shield/Deflection tiene defensa 17. Recibe un ataque cuerpo a cuerpo normal. ¿Qué defensa usa?", ["21.", "17.", "18.", "19."], "D", "19.", "PAC: Combat Reflexes, Energy Shield/Deflection"],
+        ["Con Perplex, ¿cuál de estos valores no puede modificarse directamente según la PAC de referencia?", ["Defensa.", "Velocidad.", "Ataque.", "Daño."], "D", "Daño.", "PAC: Perplex"],
+        ["Un personaje con alcance impreso 2 y Outwit tiene a un enemigo a tres casillas, con línea de fuego válida. ¿Puede elegirlo como objetivo si nada más lo impide?", ["Solo si el enemigo está en terreno hindering.", "Sí, por su alcance mínimo de 4.", "Solo si es adyacente.", "No, su alcance es 2."], "B", "Sí, por su alcance mínimo de 4.", "PAC: Outwit"],
+        ["Un aliado usa Telekinesis para colocar a un personaje que tiene Poison. El objetivo queda adyacente a un enemigo y no se ha movido este turno. ¿Puede usar Poison ese mismo turno?", ["Sí, porque no se ha movido.", "Sí, si el enemigo está adyacente.", "No, porque Telekinesis cuenta como movimiento.", "No, porque ha sido colocado."], "D", "No, porque ha sido colocado.", "PAC: Poison, Telekinesis; CR 10.10"],
+        ["Un poder especial tiene Protected: Outwit y concede Invulnerability y Toughness. ¿Cuál de esos tres poderes puede elegir un adversario con Outwit mientras la protección se aplica?", ["Invulnerability.", "Toughness.", "Solo el poder especial.", "Ninguno de ellos."], "D", "Ninguno de ellos.", "PAC: Protected: Outwit; CR 27"],
+        ["Un personaje con Stealth está en terreno hindering y un enemigo no adyacente le traza una línea de fuego obstaculizada durante el turno de ese enemigo. Sin otros efectos, ¿qué sucede?", ["El objetivo recibe defensa +1 y nada más.", "La línea de fuego se bloquea.", "La línea queda despejada.", "Stealth solo actúa en el turno de su propietario."], "B", "La línea de fuego se bloquea.", "PAC: Stealth"],
+        ["Un personaje tiene velocidad 9 y utiliza Running Shot. Antes de otros modificadores, ¿cuál es la distancia máxima de su movimiento?", ["9 casillas.", "4 casillas.", "6 casillas.", "5 casillas."], "D", "5 casillas.", "PAC: Running Shot; CR 6.11"],
+        ["Un personaje realiza un ataque con Blades/Claws/Fangs, daño impreso 4, contra un único objetivo. Obtiene un 2 en su tirada de daño. Sin otros efectos, ¿cuánto daño asigna?", ["3.", "1.", "4.", "2."], "A", "3.", "PAC: Blades/Claws/Fangs"],
+        ["Un atacante con Exploit Weakness impacta con un ataque normal cuerpo a cuerpo. ¿Qué tipo de daño inflige?", ["Inevitable.", "Knockback necesariamente.", "Penetrante.", "Normal sin excepciones."], "C", "Penetrante.", "PAC: Exploit Weakness"],
+        ["Un personaje con Regeneration obtiene 5 en el dado y tiene al menos tres clics de daño por curar. ¿Cuántos clics cura?", ["1.", "5.", "2.", "3."], "D", "3.", "PAC: Regeneration; CR 6.11"],
+        ["Un personaje se encuentra en su línea inicial y un efecto intenta curarle un clic sin permitir superar dicha línea. ¿Se considera que ha sido curado?", ["No, porque el dial no cambia.", "Sí, y pasa al clic anterior.", "Solo si usó Support.", "Sí, porque fue elegido como objetivo."], "A", "No, porque el dial no cambia.", "CR 6.6-6.6a"],
+        ["Un personaje tiene dos fichas al iniciar el turno y Willpower le quita una. ¿Ese efecto se considera limpiar sus fichas (clearing)?", ["Sí, porque pierde una ficha.", "Sí, solo si después actúa.", "Sí, si tiene una ficha restante.", "No."], "D", "No.", "CR 9.4a"],
+        ["Un efecto coloca a un personaje adyacente a un enemigo en otra casilla legal. ¿Debe hacer Break Away para esa colocación?", ["Sí, siempre.", "No.", "Solo si tiene velocidad inferior a 6.", "Solo si hay más de un enemigo adyacente."], "B", "No.", "CR 10.10"],
+        ["Un personaje con Improved Movement: Characters quiere finalizar su movimiento en una casilla ocupada por un enemigo. ¿Puede?", ["No, la regla de ocupación lo prohíbe.", "Sí, porque ignora personajes.", "Sí, si es de tamaño mayor.", "Sí, si falla su ataque posterior."], "A", "No, la regla de ocupación lo prohíbe.", "CR 13.2; PAC: Improved Movement"],
+        ["¿Puede una figura atravesar una casilla ocupada por un aliado durante un movimiento ordinario, sin terminar en ella?", ["No.", "Solo si tiene Flight.", "Sí.", "Solo si el aliado no tiene fichas."], "C", "Sí.", "CR 10.7a, 13.2"],
+        ["Un personaje entra en adyacencia de un enemigo durante un movimiento ordinario. No tiene habilidades que permiten seguir y no se había separado de ese enemigo. ¿Qué sucede?", ["Recibe una ficha extra.", "Debe detenerse.", "Debe realizar un ataque inmediato.", "Continúa hasta agotar velocidad."], "B", "Debe detenerse.", "CR 10.7b, 10.8"],
+        ["Un personaje realiza un ataque a distancia con dos rayos e impacta a ambos objetivos. ¿Puede asignar 0 de daño a uno y todo al otro?", ["No, debe dividir el daño por igual.", "Sí, siempre que asigne el daño completo.", "No, cada impactado debe recibir un mínimo de 1.", "Solo si tiene Precision Strike."], "B", "Sí, siempre que asigne el daño completo.", "CR 12.4"],
+        ["Un personaje ataca y el resultado final de los dados es un doble de 4. Impacta, inflige daño y no hay inmunidades. ¿Qué opción adicional se le concede?", ["Recibe una acción FREE adicional.", "Puede aplicar KNOCKBACK a los objetivos impactados que sufrieron daño.", "Duplica el daño asignado.", "Aplica automáticamente daño inevitable."], "B", "Puede aplicar KNOCKBACK a los objetivos impactados que sufrieron daño.", "CR 12.6b"],
+        ["Un personaje con Mastermind puede desviar un impacto de un ataque enemigo a un aliado adyacente que comparte keyword, aunque sea de mayor coste. El aliado no sería impactado originalmente. ¿Es válido?", ["Sí, cumple la condición de compartir keyword.", "Solo si el ataque es a distancia.", "No, el aliado debe ser el objetivo original.", "No, siempre debe costar menos."], "A", "Sí, cumple la condición de compartir keyword.", "PAC: Mastermind"],
+        ["Un atacante obtiene un fallo crítico y no existe inmunidad. ¿Qué daño recibe después de resolverse el ataque?", ["Ninguno.", "2 normal.", "1 inevitable.", "1 penetrante."], "C", "1 inevitable.", "CR 12.3c"],
+        ["Un jugador elige dos figuras Prime de nombres distintos para su equipo inicial de 300 puntos. ¿Es legal?", ["Sí, si sus nombres son distintos.", "Sí, siempre que no tengan el mismo keyword.", "Sí, si uno cuesta menos de 50 puntos.", "No, solo puede incluir un Prime entre fuerza inicial y Sideline."], "D", "No, solo puede incluir un Prime entre fuerza inicial y Sideline.", "CR 2.4b"],
+        ["Dos Unique distintos, con distinto número de coleccionista, son legales en el formato. ¿Pueden estar en la misma fuerza inicial?", ["Solo si uno es Prime.", "Sí, si son diferentes y cumplen el resto de restricciones.", "Solo si uno está en la Sideline.", "No, solo se permite un Unique."], "B", "Sí, si son diferentes y cumplen el resto de restricciones.", "CR 2.4a"],
+        ["Un efecto genera un personaje desde fuera del juego. ¿Forma parte de la fuerza inicial del jugador?", ["No pertenece jamás a ninguna fuerza.", "Sí, pero solo si cuesta 0 puntos.", "No, pasa a formar parte de su fuerza durante la partida.", "Sí, retroactivamente."], "C", "No, pasa a formar parte de su fuerza durante la partida.", "CR 2.3, 3.4a"],
+        ["Una figura tiene una carta Legacy válida, con un valor de puntos diferente del original. ¿Qué valor debe usarse al jugar con dicha carta?", ["El indicado en la carta Legacy.", "El mayor de los dos.", "El impreso originalmente en la peana.", "La media de ambos."], "A", "El indicado en la carta Legacy.", "CR 1.9c"],
+        ["¿Qué simboliza el anillo verde de una figura Prime en la construcción del equipo?", ["Que siempre se considera Unique.", "Que es un personaje promocional no legal.", "Una restricción específica de inclusión de Prime.", "Que el personaje puede curarse más allá de su línea inicial."], "C", "Una restricción específica de inclusión de Prime.", "CR 2.4b"],
+        ["Un personaje con Shape Change supera su tirada frente a un atacante. ¿Puede ese atacante volver a seleccionarlo como objetivo más tarde en el mismo turno?", ["No.", "Sí, mediante otra acción.", "Sí, si cambia el tipo de ataque.", "Sí, si usa dos dados."], "A", "No.", "PAC: Shape Change"],
+        ["¿Pueden utilizarse por defecto los poderes de un personaje en la Sideline?", ["No, salvo que un efecto lo permita o tenga SIDELINE ACTIVE.", "Sí, solo los de defensa.", "Sí, durante el inicio del turno.", "Sí, todos los poderes estándar."], "A", "No, salvo que un efecto lo permita o tenga SIDELINE ACTIVE.", "CR 2.6a"],
+        ["Un personaje con Battle Fury es objetivo de un efecto enemigo que intenta darle una ficha de acción. ¿Qué se aplica?", ["Battle Fury impide recibirla.", "Recibe siempre una ficha.", "Debe perder un clic para evitarla.", "Recibe dos fichas."], "A", "Battle Fury impide recibirla.", "PAC: Battle Fury"],
+        ["Un efecto intenta obligar a un personaje a entrar en una casilla ocupada por otro. No hay alternativa especificada. ¿Cómo se resuelve?", ["El personaje ocupa igualmente la casilla.", "El personaje ocupante se elimina.", "El rival elige una casilla legal lo más cercana posible a la indicada.", "Se anula toda la partida."], "C", "El rival elige una casilla legal lo más cercana posible a la indicada.", "CR 13.2"],
+        ["Un personaje pierde un poder tras haber disparado un efecto de ese poder, que aún está pendiente de resolución. ¿Qué ocurre con dicho efecto?", ["Se resuelve aunque el poder se haya perdido.", "Solo se resuelve si recupera el poder.", "Se cancela automáticamente.", "Se traslada al turno siguiente."], "A", "Se resuelve aunque el poder se haya perdido.", "CR 8.1f"]
+      ],
+      3: [
+        ["Durante un campeonato oficial de HeroClix de 2026, dos jugadores terminan las rondas suizas con cuatro victorias y una derrota. A tiene 1.150 puntos y SOS 55%; B tiene 850 puntos y SOS 70%. ¿Qué jugador ocupa la posición superior con el nuevo desempate?", ["A, por más puntos.", "Se requiere un desempate adicional.", "B, por mayor SOS.", "Se determina lanzando 2d6."], "C", "B, por mayor SOS.", "T26: cambio de desempate"],
+        ["En una partida competitiva de 300 puntos a dos jugadores, A alcanza 400 puntos de victoria al resolverse el último efecto, incluidos personajes generados. B conserva personajes y quedan 15 minutos. ¿Qué dictamina el árbitro según la condición de victoria de torneo?", ["La partida continúa hasta el tiempo o la eliminación total.", "A gana inmediatamente.", "Se reduce la puntuación a 300 y se sigue jugando.", "La partida continúa hasta 600 puntos."], "B", "A gana inmediatamente.", "T19: Victory Conditions"],
+        ["En el turno de A se disparan simultáneamente A1 y A2, de A, y B1, de B. Solo B1 dice inmediatamente. Los otros dos no. ¿En qué orden se resuelven?", ["A1, A2, B1 necesariamente.", "B elige el orden de todos.", "A elige libremente el orden de los tres.", "B1 primero y después A elige el orden de A1 y A2."], "D", "B1 primero y después A elige el orden de A1 y A2.", "CR 8.1d, 8.1h"],
+        ["Un efecto de la figura A se ha disparado al hacerse un ataque y dice después de resoluciones. Antes de acabar la acción, A pierde el poder que lo concedía. ¿Qué determina el juez?", ["El efecto pendiente se resuelve al concluir todas las resoluciones pertinentes.", "El efecto se cancela al perder el poder.", "El efecto se resuelve al empezar el siguiente turno.", "El rival elige si se resuelve."], "A", "El efecto pendiente se resuelve al concluir todas las resoluciones pertinentes.", "CR 8.1c, 8.1f"],
+        ["En una fuerza inicial existe un Prime; hay otro Prime distinto en la Sideline. ¿Qué dictamen procede al revisar la lista?", ["Es legal por ser un Prime distinto.", "Es legal si el Prime de la Sideline no entra en juego.", "La construcción es ilegal: el límite se aplica a la fuerza inicial y la Sideline conjuntamente.", "Es legal si uno de los dos se paga a menos puntos."], "C", "La construcción es ilegal: el límite se aplica a la fuerza inicial y la Sideline conjuntamente.", "CR 2.4b"],
+        ["Un personaje tiene SAFEGUARD: Outwit y su poder especial no está protegido por separado. Un enemigo intenta seleccionarlo con Outwit. ¿Qué sucede?", ["Puede elegir un poder estándar.", "No puede elegir al personaje como objetivo de Outwit.", "Puede elegir exclusivamente su poder especial.", "Puede hacerlo si se halla a 2 casillas."], "B", "No puede elegir al personaje como objetivo de Outwit.", "PAC: SAFEGUARD: Outwit; CR 27"],
+        ["Durante un ataque se activan dos efectos sobre el defensor que se disparan cuando sería impactado: uno obligatorio y otro opcional. ¿Cuál se resuelve primero?", ["El opcional siempre.", "El atacante elige sin restricciones.", "El que modifique más la defensa.", "El obligatorio."], "D", "El obligatorio.", "CR 8.1i"],
+        ["Dos efectos, uno de cada jugador, se disparan simultáneamente al final de turno y ninguno indica inmediatamente. ¿Quién resuelve primero?", ["El jugador que va perdiendo.", "El jugador activo.", "El jugador no activo.", "Quien gane una tirada de 2d6."], "B", "El jugador activo.", "CR 8.1h, 13.5"],
+        ["En una partida se elimina un personaje por 50 puntos. Después vuelve desde el área de KO y se elimina nuevamente. ¿Cómo se computan esos KO en el recuento durante el juego?", ["Solo se puntúa el primer KO.", "Solo se puntúa el último KO.", "Pueden puntuarse ambas eliminaciones, según el valor aplicable.", "Se resta la puntuación correspondiente al primer KO."], "C", "Pueden puntuarse ambas eliminaciones, según el valor aplicable.", "CR 3.2a, 5.4b"],
+        ["Un jugador termina una partida de HeroClix al agotarse el tiempo y tiene más puntos de victoria que su adversario, sin una condición especial de victoria. ¿Qué determina el reglamento general?", ["Gana el jugador con más puntos de victoria.", "Se decide por Strength of Schedule de la partida.", "Se añade un turno adicional completo.", "Se ignoran los puntos dados por personajes generados."], "A", "Gana el jugador con más puntos de victoria.", "CR 5.3a, 5.4"],
+        ["Un jugador presenta una figura cuyo dial contradice una errata oficial aplicable publicada antes del evento. ¿Qué prevalece?", ["Lo decide el dueño de la figura.", "Se aplica la interpretación más favorable al rival.", "El dial impreso siempre.", "La errata oficial."], "D", "La errata oficial.", "CR 1.11"],
+        ["Una lista incluye una copia de cierto Unique en la fuerza inicial y otra copia idéntica en la Sideline. ¿Qué dictamina el árbitro?", ["Solo se vuelve ilegal si ambas ocupan el mapa.", "Es legal porque la segunda no comienza en el mapa.", "Es legal porque están en distintas áreas.", "No es legal, el límite de esa misma pieza se aplica a ambas áreas."], "D", "No es legal, el límite de esa misma pieza se aplica a ambas áreas.", "CR 2.4a"],
+        ["Durante la partida un personaje con Mind Control hace que un Prime enemigo se una temporalmente a su fuerza, que ya incluye otro Prime. ¿Es posible según la regla de fuerza actual?", ["Solo reemplazando el Prime propio.", "Sí, la limitación de construcción no impide esa unión temporal.", "No, la regla Prime se comprueba durante toda la partida.", "Solo si se reduce temporalmente un valor de puntos."], "B", "Sí, la limitación de construcción no impide esa unión temporal.", "CR 2.5a"],
+        ["Una figura paga 80 puntos por su línea inicial y 10 por un trait opcional. Un efecto pregunta por el valor de puntos de la figura. ¿Qué valor lee, sin otra especificación?", ["70.", "10.", "90.", "80."], "D", "80.", "CR 2.2c"],
+        ["En el caso anterior, la figura es posteriormente KO y el trait pagado se puntúa conforme al reglamento. ¿Cuántos puntos recibe el oponente?", ["10.", "90.", "70.", "80."], "B", "90.", "CR 5.4b"],
+        ["Un elemento de juego se añade sin pagar su coste mediante un efecto de construcción y conserva un valor de 35 puntos. Si es KO, ¿cuál es su puntuación ordinaria?", ["0.", "El coste de la figura que lo añadió.", "1.", "35."], "D", "35.", "CR 2.2b"],
+        ["Una fuerza es derrotada y conserva en Sideline un elemento por el que pagó específicamente 15 puntos. Su valor impreso es 60. ¿Qué se puntúa por ese elemento al aplicar la regla de derrota?", ["15 puntos.", "75 puntos.", "60 puntos.", "0 puntos."], "A", "15 puntos.", "CR 5.4b"],
+        ["Un personaje de 100 puntos fue sustituido por dos personajes de 40 y 45. Ambos son KO. ¿Qué puntuación corresponde por el reemplazo según la regla general?", ["100.", "85.", "185.", "45."], "A", "100.", "CR 5.4b"],
+        ["Un efecto concede 20 Mission Points a un jugador al alcanzar esa cantidad, sin otra excepción. ¿Qué sucede?", ["Solo se suma al desempate al final.", "Debe alcanzar 300 puntos de victoria.", "Gana la partida al alcanzar 20 Mission Points.", "Debe esperar al fin del turno siguiente."], "C", "Gana la partida al alcanzar 20 Mission Points.", "CR 5.3c"],
+        ["Un jugador utiliza otra vez una miniatura física de un elemento que fue KO para representar un nuevo elemento generado legalmente. ¿Qué ocurre con el KO anterior?", ["Se cancela el KO anterior.", "Sigue registrado; reutilizar la miniatura no borra el KO.", "Se vuelve ilegal automáticamente la generación.", "Se retiran de la puntuación los puntos del KO."], "B", "Sigue registrado; reutilizar la miniatura no borra el KO.", "CR 3.2b"],
+        ["Un efecto da dos fichas a un personaje que ya tiene una. ¿Qué ocurre según la regla dorada de fichas de acción?", ["Recibe una y se ignora la restante.", "Recibe ambas y tiene tres.", "No recibe ninguna, porque el efecto es ilegal en su totalidad.", "Recibe una y un daño inevitable."], "A", "Recibe una y se ignora la restante.", "CR 13.3"],
+        ["Un personaje tiene dos fichas, no ha recibido ninguna este turno y un efecto obligatorio intenta darle una tercera, sin éxito. ¿Puede limpiar sus fichas al final de su turno?", ["Sí, no se considera que haya recibido una ficha.", "No, debe conservar una.", "Sí, pero solo puede limpiar una.", "No, porque hubo un intento."], "A", "Sí, no se considera que haya recibido una ficha.", "CR 9.4a, 13.3"],
+        ["Un personaje activa una acción de coste. Al resolverse, también queda pendiente un efecto que se resuelve inmediatamente. ¿Qué se hace primero?", ["El jugador activo elige.", "El jugador no activo elige.", "Se asigna la ficha de acción del coste.", "Se resuelve el efecto inmediato antes de poner la ficha."], "C", "Se asigna la ficha de acción del coste.", "CR 7.4"],
+        ["El jugador activo tiene dos efectos simultáneos inmediatos, el rival uno inmediato y cada uno otro no inmediato. ¿Cuál es el orden general?", ["Todos los del rival antes que los del activo.", "Se mezclan los cinco a elección del activo.", "Todos los del activo antes que cualquier efecto rival.", "Inmediatos del activo, inmediato rival, no inmediatos del activo, no inmediatos rival."], "D", "Inmediatos del activo, inmediato rival, no inmediatos del activo, no inmediatos rival.", "CR 8.1h"],
+        ["Un efecto del jugador B se dispara durante la secuencia de resolución de efectos del jugador A. ¿Cuándo puede B resolver su nuevo efecto según la regla general de efectos simultáneos?", ["Cuando A termine de resolver sus efectos.", "En el siguiente turno obligatoriamente.", "Antes de que A resuelva el siguiente, siempre.", "Al final de la partida."], "A", "Cuando A termine de resolver sus efectos.", "CR 8.1h"],
+        ["Un mismo efecto de después de resoluciones se dispara dos veces dentro de una acción. ¿Cuántas veces debe resolverse, si no contiene restricciones adicionales?", ["Dos, por separado.", "Cero, por tratarse de una acción.", "Solo una cada dos turnos.", "Una, porque es el mismo efecto."], "A", "Dos, por separado.", "CR 8.1g"],
+        ["Un efecto de inicio de turno que un personaje no podía usar al iniciarse la fase se habilita mediante otro efecto durante esa misma fase. ¿Se dispara retroactivamente?", ["No.", "Sí, si es obligatorio.", "Sí, siempre.", "Sí, si el rival lo acepta."], "A", "No.", "CR 8.1a"],
+        ["Un efecto obligatorio se dispara cuando un personaje sería impactado y hace que el ataque falle. Otro efecto se dispara cuando ese personaje es impactado. ¿Qué ocurre con el segundo?", ["Se conserva hasta el próximo ataque.", "No se dispara, porque el impacto no llega a confirmarse.", "Se resuelve de todos modos por haberse declarado el ataque.", "Se resuelve primero al ser un efecto de impacto."], "B", "No se dispara, porque el impacto no llega a confirmarse.", "CR 8.1i"],
+        ["Un efecto activado indica que el turno termina durante la fase de acción. ¿Qué sucede con las fases posteriores?", ["Se omite el final de turno.", "Comienza directamente el turno contrario.", "Se realizan el final de turno y la limpieza normalmente.", "Se salta la limpieza."], "C", "Se realizan el final de turno y la limpieza normalmente.", "CR 6.14, 9.3-9.4"],
+        ["Un personaje retiró una ficha con Leadership durante el inicio de turno. Su poder especial se dispara solo cuando limpia fichas. ¿Se dispara por esa retirada?", ["Sí, si se retiró su última ficha.", "Sí, si Leadership lo usa un aliado.", "No, clearing se refiere a la fase de limpieza.", "Sí, retirar una ficha siempre cuenta."], "C", "No, clearing se refiere a la fase de limpieza.", "CR 9.4a"],
+        ["Un efecto sustituye el ataque impreso 11 por 14; después lo divide por dos; recibe modificadores +4 y -1. ¿Cuál es el resultado?", ["17.", "11.", "10.", "9."], "C", "10.", "CR 13.1, 14.2"],
+        ["Un valor de defensa tiene un mínimo de 19 y un máximo de 16 por dos efectos concurrentes. ¿Cuál se emplea si no se pueden satisfacer ambas restricciones?", ["La media redondeada a 18.", "19.", "16.", "El valor impreso."], "C", "16.", "CR 13.4a"],
+        ["Un efecto exige utilizar la defensa impresa de una figura, 17. La figura tiene Perplex +1 y un reemplazo ordinario a 20. ¿Qué valor utiliza ese efecto?", ["18.", "20.", "17.", "21."], "C", "17.", "CR 6.12"],
+        ["Un personaje tiene dos efectos independientes de reducción de daño. ¿Puede acumular ambas reducciones ante la misma instancia de daño?", ["Sí, excepto contra daño normal.", "Sí, siempre que la suma no supere 3.", "Sí, si proceden de tipos de poder distintos.", "No; el controlador elige una reducción aplicable."], "D", "No; el controlador elige una reducción aplicable.", "CR 12.5b"],
+        ["Un ataque tiene dos efectos incompatibles que se aplican en lugar del daño normal: uno obligatorio y otro opcional. ¿Puede elegir aplicar el opcional?", ["Sí, si renuncia a la ficha de acción.", "No, el obligatorio tiene prioridad.", "Sí, por ser el atacante.", "Sí, si el defensor acepta."], "B", "No, el obligatorio tiene prioridad.", "CR 12.4c"],
+        ["Un ataque de dos rayos declara dos objetivos legales. Tras resolverse un efecto, uno se vuelve ilegal y otro permanece legal. No hay permiso para elegir otro. ¿Qué procedimiento corresponde?", ["Se elige automáticamente un nuevo objetivo.", "Se continúa contra el objetivo que sigue siendo legal, sin sustituir el ilegal.", "El ataque se anula en su totalidad.", "Ambos siguen siendo objetivos legales hasta el daño."], "B", "Se continúa contra el objetivo que sigue siendo legal, sin sustituir el ilegal.", "CR 12.1c"],
+        ["Un personaje cuenta con dos rayos y un ataque especial ordena atacar a todos los personajes que cumplan ciertas condiciones. Hay tres objetivos válidos. ¿Lo limitan sus dos rayos?", ["Sí, si los tres son enemigos.", "Sí, debe elegir dos.", "No; el ataque a todos no se limita por los rayos.", "Sí, salvo que tenga daño 3."], "C", "No; el ataque a todos no se limita por los rayos.", "CR 12.1b"],
+        ["Dos defensores reciben daño en un mismo ataque múltiple. ¿El daño se aplica a uno y luego al otro, permitiendo variar el daño del segundo por el resultado del primero?", ["Sí, en orden de defensa más baja.", "No, el daño se inflige simultáneamente a todos los afectados.", "Sí, en orden elegido por el defensor.", "Sí, si uno de ellos tiene Toughness."], "B", "No, el daño se inflige simultáneamente a todos los afectados.", "CR 12.4"],
+        ["Un personaje revela un clic STOP por el daño de un ataque enemigo. En el dial quedarían por aplicar más clics de ese daño. ¿Qué sucede por STOP?", ["Deja de girar el dial al revelar STOP.", "Regresa al clic anterior.", "Solo se detiene si la tirada del enemigo no fue crítica.", "Sigue girando hasta resolver todo el daño."], "A", "Deja de girar el dial al revelar STOP.", "PAC: STOP"],
+        ["Un personaje tiene dos efectos de salvación que se disparan cuando sería KO. El primero evita ese KO. ¿Qué sucede con el segundo efecto de salvación?", ["Se aplica igualmente una segunda salvación.", "Se guarda automáticamente para cualquier aliado.", "Se considera KO a efectos de victoria.", "No se utiliza, al desaparecer la condición de que sería KO."], "D", "No se utiliza, al desaparecer la condición de que sería KO.", "CR 12.5e"],
+        ["Un personaje tiene un efecto que impide que lo coloquen. Un enemigo intenta aplicarle Knockback. ¿Qué ocurre?", ["Recibe necesariamente daño de Knockback sin desplazamiento.", "El efecto que impide la colocación también impide el Knockback.", "Se aplica si el atacante obtuvo un doble.", "Knockback es movimiento y siempre funciona."], "B", "El efecto que impide la colocación también impide el Knockback.", "CR 12.6f-12.6g"],
+        ["Un personaje debería recibir daño por Knockback; una habilidad se dispara únicamente cuando otro personaje le daña. ¿Ese daño de Knockback satisface esa condición?", ["Sí, pero solo por resultado doble.", "Sí, si fue un ataque cuerpo a cuerpo.", "Sí, siempre procede del atacante.", "No, no procede de un personaje a efectos de esa condición."], "D", "No, no procede de un personaje a efectos de esa condición.", "CR 12.6e"],
+        ["Un personaje ocupa una casilla inicialmente protegida por la inmunidad del primer turno prevista en la regla plateada. Un efecto rival intenta infligirle daño inevitable antes de que expire esa inmunidad. ¿Qué se aplica?", ["Solo se impide si el daño es normal.", "Recibe la mitad del daño.", "Todo daño inevitable ignora incluso esa inmunidad.", "La inmunidad de primer turno es una excepción que puede impedirlo."], "D", "La inmunidad de primer turno es una excepción que puede impedirlo.", "CR 12.4d, 14.1"],
+        ["Una habilidad dice que el personaje se gira directamente del clic 2 al clic 5. ¿Se consideran revelados los clics 3 y 4 a efectos disparados por revelarlos?", ["Solo el clic 4.", "Sí, ambos.", "Solo el clic 3.", "No."], "D", "No.", "CR 6.15"],
+        ["Un efecto obliga a colocar un personaje en una casilla de terreno bloqueado. La indicada es ilegal. ¿Quién elige la casilla legal más cercana posible conforme a la regla dorada?", ["El jugador activo siempre.", "El oponente.", "El jugador que tenga más puntos.", "El propietario del personaje."], "B", "El oponente.", "CR 13.2"],
+        ["Un personaje de dos casillas quiere combinar el alcance calculado desde una casilla de su base con la línea de fuego trazada desde la otra para un mismo objetivo. ¿Se permite normalmente?", ["Solo si el alcance supera 4.", "No, ambos deben calcularse desde la misma casilla.", "Sí, esa es la ventaja de ocupar dos casillas.", "Sí, si el objetivo es un personaje de una casilla."], "B", "No, ambos deben calcularse desde la misma casilla.", "CR 11.5, 24.2"],
+        ["En un campeonato de julio de 2026, un competidor no conoce una aclaración oficial de su propio elemento y ha obtenido una ventaja. ¿Qué enfoque debe seguir el equipo arbitral?", ["Investigar los hechos y aplicar la normativa del evento, que prevé mayor exigencia en campeonatos.", "Descalificar automáticamente en todos los casos sin investigar.", "Permitir que los rivales acuerden la sanción.", "Ignorar toda aclaración que no aparezca en la carta."], "A", "Investigar los hechos y aplicar la normativa del evento, que prevé mayor exigencia en campeonatos.", "T26: Rules Enforcement; CR 1.11"],
+        ["En un evento que utiliza el Map Menu de WizKids, un jugador trae un mapa Modern legal que no aparece en el menú específico del evento. ¿Qué procede?", ["No puede seleccionarlo para ese evento.", "Puede usarlo por ser Modern legal.", "Puede usarlo únicamente en la primera ronda.", "Puede usarlo si el rival acepta."], "A", "No puede seleccionarlo para ese evento.", "T26: Map Menu"],
+        ["Un organizador propone aplicar idéntico grado de exigencia arbitral en una jornada de iniciación local y en el campeonato mundial porque ambos usan las mismas reglas de juego. ¿Qué aclara Wizkids en mayo de 2026?", ["El reglamento de juego no se aplica en eventos locales.", "Solo los torneos locales pueden sancionar irregularidades.", "Los campeonatos premier pueden tener una exigencia de cumplimiento más estricta.", "Todos los eventos deben utilizar siempre la máxima severidad posible."], "C", "Los campeonatos premier pueden tener una exigencia de cumplimiento más estricta.", "T26: Rules Enforcement"],
+        ["En un torneo premier, dos jugadores no están de acuerdo con el orden de varios efectos simultáneos. ¿Cómo debería resolver el árbitro la discrepancia?", ["Reconstruir la secuencia, determinar las condiciones de activación y aplicar la prioridad reglamentaria.", "Ignorar los efectos y continuar.", "Dejar que el jugador con más experiencia elija.", "Resolverlo por tirada de dado sin consultar reglas."], "A", "Reconstruir la secuencia, determinar las condiciones de activación y aplicar la prioridad reglamentaria.", "CR 8.1h, 8.1i, 13.5"]
+      ]
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    var state = {
+      level: null,
+      graded: false,
+      filter: "all",
+      meta: loadJSON(STORAGE_KEYS.meta, { name: "", date: new Date().toISOString().slice(0, 10) }),
+      answers: loadJSON(STORAGE_KEYS.answers, { 1: {}, 2: {}, 3: {} }),
+      logos: loadJSON(STORAGE_KEYS.logos, { gijon: DEFAULT_LOGOS.gijon, wizkids: DEFAULT_LOGOS.wizkids })
+    };
+
+    var lastOk = 0, lastTotal = 0, lastPct = 0;
+
+    function init() {
+      document.getElementById("candidate-name").value = state.meta.name || "";
+      document.getElementById("exam-date").value = state.meta.date || new Date().toISOString().slice(0, 10);
+      updateHomeStatuses();
+      applyLogos();
+    }
+
+    function syncMeta() {
+      state.meta = {
+        name: document.getElementById("candidate-name").value.trim(),
+        date: document.getElementById("exam-date").value
+      };
+      saveJSON(STORAGE_KEYS.meta, state.meta);
+    }
+
+    function updateHomeStatuses() {
+      for (var i = 1; i <= 3; i++) {
+        var total = BANK[i].length;
+        var done = Object.keys(state.answers[i] || {}).length;
+        var el = document.getElementById("status-" + i);
+        if (el) el.textContent = done > 0 ? ("Progreso guardado: " + done + " / " + total) : "Sin empezar";
+      }
+    }
+
+    function applyLogos() {
+      var list = [
+        ["gijon", "slot-gijon", "img-gijon", "dip-gijon"],
+        ["wizkids", "slot-wizkids", "img-wizkids", "dip-wizkids"]
+      ];
+      for (var i = 0; i < list.length; i++) {
+        (function(k, slotId, imgId, dipId) {
+          var src = (state.logos && state.logos[k]) ? state.logos[k] : DEFAULT_LOGOS[k];
+          var slot = document.getElementById(slotId);
+          var img = document.getElementById(imgId);
+          var dip = document.getElementById(dipId);
+          img.onload = function() { slot.classList.add("has-img"); };
+          img.onerror = function() { slot.classList.remove("has-img"); };
+          img.src = src;
+          dip.src = src;
+        })(list[i][0], list[i][1], list[i][2], list[i][3]);
+      }
+    }
+
+    function handleLogoFile(key, input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        state.logos[key] = reader.result;
+        saveJSON(STORAGE_KEYS.logos, state.logos);
+        applyLogos();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restoreLogos() {
+      state.logos = { gijon: DEFAULT_LOGOS.gijon, wizkids: DEFAULT_LOGOS.wizkids };
+      saveJSON(STORAGE_KEYS.logos, state.logos);
+      applyLogos();
+    }
+
+    function showHome() {
+      state.level = null;
+      state.graded = false;
+      updateHomeStatuses();
+      document.getElementById("view-home").style.display = "block";
+      document.getElementById("view-exam").style.display = "none";
+      document.getElementById("diploma").classList.remove("visible");
+      window.scrollTo(0, 0);
+    }
+
+    function startLevel(lvl) {
+      state.level = lvl;
+      state.graded = false;
+      state.filter = "all";
+      document.getElementById("view-home").style.display = "none";
+      document.getElementById("view-exam").style.display = "block";
+      document.getElementById("results-banner").style.display = "none";
+      document.getElementById("filter-bar").style.display = "none";
+      document.getElementById("diploma").classList.remove("visible");
+      document.getElementById("exam-heading").textContent = "Nivel " + lvl + " · " + BANK[lvl].length + " preguntas";
+      renderQuestions();
+      window.scrollTo(0, 0);
+    }
+
+    function updateProgress() {
+      var lvl = state.level;
+      if (!lvl) return;
+      var total = BANK[lvl].length;
+      var count = Object.keys(state.answers[lvl] || {}).length;
+      document.getElementById("progress-fill").style.width = Math.round((count / total) * 100) + "%";
+      document.getElementById("progress-text").textContent = count + " / " + total;
+    }
+
+    function selectAnswer(idx, letter) {
+      if (!state.level) return;
+      if (!state.answers[state.level]) state.answers[state.level] = {};
+      state.answers[state.level][idx] = letter;
+      saveJSON(STORAGE_KEYS.answers, state.answers);
+      updateProgress();
+    }
+
+    function renderQuestions() {
+      var lvl = state.level;
+      var items = BANK[lvl];
+      var ans = state.answers[lvl] || {};
+      var list = document.getElementById("questions-list");
+      var letters = ["A", "B", "C", "D"];
+      var parts = [];
+
+      for (var idx = 0; idx < items.length; idx++) {
+        var row = items[idx];
+        var q = row[0], opts = row[1], correct = row[2], explain = row[3], ref = row[4];
+        var picked = ans[idx] || "";
+        var statusClass = "", statusTag = "";
+
+        if (state.graded) {
+          if (!picked) { statusClass = "blank"; statusTag = " · En blanco"; }
+          else if (picked === correct) { statusClass = "correct"; statusTag = " · Correcta"; }
+          else { statusClass = "wrong"; statusTag = " · Incorrecta"; }
+        }
+
+        if (state.graded && state.filter !== "all") {
+          if (state.filter === "wrong" && (picked === correct || !picked)) continue;
+          if (state.filter === "blank" && picked) continue;
+          if (state.filter === "correct" && picked !== correct) continue;
+        }
+
+        var optsHtml = "";
+        for (var oIdx = 0; oIdx < opts.length; oIdx++) {
+          var letter = letters[oIdx];
+          var checked = (picked === letter) ? "checked" : "";
+          optsHtml += '<label class="option">' +
+            '<input type="radio" name="q_' + idx + '" value="' + letter + '" ' + checked + ' onchange="selectAnswer(' + idx + ', \'' + letter + '\')" />' +
+            '<span><strong>' + letter + '.</strong> ' + opts[oIdx] + '</span>' +
+            '</label>';
+        }
+
+        var noteHtml = state.graded
+          ? '<div class="review-note">Respuesta correcta: <strong>' + correct + '</strong> — ' + explain + ' <em>(' + ref + ')</em></div>'
+          : '';
+
+        var num = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+        parts.push(
+          '<article class="question ' + statusClass + '">' +
+          '<div class="q-title">' + num + '. ' + q + statusTag + '</div>' +
+          '<div class="options">' + optsHtml + '</div>' +
+          noteHtml +
+          '</article>'
+        );
+      }
+
+      list.innerHTML = parts.length ? parts.join("") : "<p class='subtitle'>No hay preguntas en este filtro.</p>";
+      updateProgress();
+    }
+
+    function gradeExam() {
+      var lvl = state.level;
+      if (!lvl) return;
+      var items = BANK[lvl];
+      var ans = state.answers[lvl] || {};
+      var ok = 0, err = 0, blank = 0;
+
+      for (var idx = 0; idx < items.length; idx++) {
+        var picked = ans[idx];
+        var correct = items[idx][2];
+        if (!picked) blank++;
+        else if (picked === correct) ok++;
+        else err++;
+      }
+
+      var pct = (ok / items.length) * 100;
+      var passed = pct >= 70;
+      state.graded = true;
+      state.filter = "all";
+      lastOk = ok;
+      lastTotal = items.length;
+      lastPct = pct;
+
+      var banner = document.getElementById("results-banner");
+      banner.style.display = "block";
+      banner.innerHTML =
+        '<div class="summary-box">' +
+          '<div>' +
+            '<div style="font-size:1.1rem;font-weight:700;">' +
+              'Nivel ' + lvl + ': <span class="' + (passed ? "badge-pass" : "badge-fail") + '">' + pct.toFixed(1) + '% · ' + (passed ? "APTO" : "NO APTO") + '</span>' +
+            '</div>' +
+            '<div class="subtitle">Aciertos: ' + ok + '/' + items.length + ' · Errores: ' + err + ' · En blanco: ' + blank + '</div>' +
+          '</div>' +
+          (passed ? '<button type="button" class="primary" onclick="openDiploma()">Ver diploma</button>' : '') +
+        '</div>';
+
+      document.getElementById("filter-bar").style.display = "flex";
+      var btns = document.querySelectorAll("#filter-bar button");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].classList.toggle("active", btns[b].getAttribute("data-filter") === "all");
+      }
+      renderQuestions();
+      banner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openDiploma() {
+      syncMeta();
+      document.getElementById("dip-name").textContent = state.meta.name || "Aspirante";
+      document.getElementById("dip-date").textContent = state.meta.date || "";
+      document.getElementById("dip-summary").textContent =
+        "Ha superado el simulacro de árbitro Nivel " + state.level + " con " + lastOk + " de " + lastTotal + " aciertos (" + lastPct.toFixed(1) + "%).";
+      var dip = document.getElementById("diploma");
+      dip.classList.add("visible");
+      dip.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setFilter(f, btnEl) {
+      state.filter = f;
+      var btns = document.querySelectorAll("#filter-bar button");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].classList.remove("active");
+      }
+      if (btnEl) btnEl.classList.add("active");
+      renderQuestions();
+    }
+
+    function clearLevel() {
+      var lvl = state.level;
+      if (!lvl) return;
+      state.answers[lvl] = {};
+      saveJSON(STORAGE_KEYS.answers, state.answers);
+      state.graded = false;
+      document.getElementById("results-banner").style.display = "none";
+      document.getElementById("filter-bar").style.display = "none";
+      document.getElementById("diploma").classList.remove("visible");
+      renderQuestions();
+    }
+
+    init();
+  </script>
+</body>
+</html>
